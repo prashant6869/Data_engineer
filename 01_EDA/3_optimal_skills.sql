@@ -19,7 +19,7 @@ where jpf.job_title_short='Data Engineer' and jpf.job_work_from_home=True and jp
 group by sd.skills
 having count(sd.skills)>=100
 order by optimal_score desc
-limit 45;
+limit 10; /* change the value from 45 to 10*/
 
 /*
 
