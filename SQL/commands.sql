@@ -56,18 +56,18 @@ where role_id=3;
 -- Alter rename
 
 Alter table staging.preferred_roles
-rename to priority_role;
+rename to priority_roles;
 
-select * from staging.priority_role;
+select * from staging.priority_roles;
 
-Alter table staging.priority_role
+Alter table staging.priority_roles
 rename column preferred_role to priority_lvl;
 
-Alter table staging.priority_role
+Alter table staging.priority_roles
 alter column priority_lvl type Integer;
 
-Update staging.priority_role
+Update staging.priority_roles
 set priority_lvl=3
 where role_id=3;
 
-select * from staging.priority_role;
+select * from staging.priority_roles;

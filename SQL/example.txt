@@ -1,4 +1,0 @@
-This is SQL file
-This is appended to the file
-This is the first time using nano text editor. 
-Thanks...
