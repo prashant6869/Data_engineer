@@ -9,5 +9,13 @@
 -- Step 3 create flat mart
 .read 03_create_flat_mart.sql
 
+<<<<<<< HEAD
 -- Step 4 created skill mart
 .read 04_create_skill_mart.sql
+=======
+-- Step 4 create skill mart
+.read 04_create_skill_mart.sql
+
+-- step 5 create priority mart
+.read 05_create_priority_mart.sql
+>>>>>>> feature/priority_mart
