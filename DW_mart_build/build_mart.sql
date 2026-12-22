@@ -5,3 +5,6 @@
 
 -- Step 2 DW load date from CSV files into tables
 .read 02_loading_csv_file.sql
+
+-- Step 3 create flat mart
+.read 03_create_flat_mart.sql
