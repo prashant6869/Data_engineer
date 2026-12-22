@@ -12,9 +12,9 @@ select skill_id, skills, type
 From read_csv('https://storage.googleapis.com/sql_de/skills_dim.csv', AUTO_DETECT=true);
 
 
-Select '===Loading job_posting_fact tables===' as info;
+Select '===Loading job_postings_fact tables===' as info;
 
-Insert Into job_posting_fact(
+Insert Into job_postings_fact(
     job_id,
     company_id,
     job_title_short ,
@@ -57,3 +57,23 @@ Insert into skills_job_dim(skill_id, job_id)
 select skill_id, job_id 
 From read_csv('https://storage.googleapis.com/sql_de/skills_job_dim.csv', AUTO_DETECT=true);
 
+
+Select 'Company Dim' AS table_name, Count(*) AS record_count from company_dim
+union all 
+Select 'Skills Dim' ,Count(*) from skills_dim
+union all 
+select 'job postings fact', Count(*) from job_postings_fact
+union all 
+select 'skills Job dim', count(*) from skills_job_dim;
+
+Select '====first five of company dim table====' as info;
+Select * from company_dim Limit 5;
+
+Select '====first five of skills dim dim table====' as info;
+Select * from skills_dim Limit 5;
+
+Select '====first five of job postings fact table====' as info;
+Select * from job_postings_fact Limit 5;
+
+Select '====first five of skills job dim dim table====' as info;
+Select * from skills_job_dim Limit 5;

@@ -1,6 +1,6 @@
 -- step 1 create a start schema tables
 Drop table if exists skills_job_dim;
-Drop table if exists job_posting_fact;
+Drop table if exists job_postings_fact;
 Drop table  if exists company_dim;
 Drop table if exists skills_dim;
 
@@ -16,7 +16,7 @@ Create table skills_dim(
     type  varchar
 );
 
-create table job_posting_fact(
+create table job_postings_fact(
    job_id                  INTEGER      PRIMARY KEY,
     company_id              INTEGER,
     job_title_short         VARCHAR,
@@ -42,7 +42,7 @@ Create table skills_job_dim(
     job_id   Integer,
     Primary Key(skill_id, job_id),
     Foreign Key(skill_id) references skills_dim(skill_id),
-    Foreign Key(job_id) references  job_posting_fact(job_id)
+    Foreign Key(job_id) references  job_postings_fact(job_id)
 
 );
 
